@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --night: #05060a;
+  --receipt: #fffdf7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--night);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(248, 250, 252, 0.2), transparent 18rem),
+    radial-gradient(circle at 82% 22%, rgba(254, 243, 199, 0.11), transparent 14rem),
+    linear-gradient(180deg, #090e1a 0%, #05060a 45%, #02030a 100%);
+  color: #e5e7eb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 72%);
+}
+
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.receipt-paper {
+  color: #111827;
+  background:
+    linear-gradient(90deg, transparent 0 8px, rgba(17, 24, 39, 0.025) 8px 9px, transparent 9px 100%),
+    linear-gradient(180deg, #fffdf7 0%, #f7f2e8 100%);
+}
+
+.receipt-paper::before,
+.receipt-paper::after {
+  display: block;
+  height: 10px;
+  content: "";
+  background:
+    linear-gradient(135deg, transparent 7px, #fffdf7 0) 0 0 / 14px 10px repeat-x,
+    linear-gradient(225deg, transparent 7px, #fffdf7 0) 0 0 / 14px 10px repeat-x;
+}
+
+.receipt-paper::after {
+  transform: rotate(180deg);
+}
+
+.barcode {
+  height: 54px;
+  background: repeating-linear-gradient(
+    90deg,
+    #111827 0 2px,
+    transparent 2px 5px,
+    #111827 5px 6px,
+    transparent 6px 10px,
+    #111827 10px 14px,
+    transparent 14px 17px
+  );
+}
+
+.safe-bottom {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
